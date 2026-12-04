@@ -32,9 +32,20 @@
   h2 { font-size: 20px; margin: 0 0 4px; line-height: 1.35; color: var(--hijau-tua); }
   p { line-height: 1.6; }
   .redup { color: var(--teks-redup); font-size: 14.5px; }
-  .dua-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; align-items: start; }
-  @media (max-width: 720px) { .dua-panel { grid-template-columns: 1fr; } }
-  .panel { background: #fff; border: 1px solid var(--garis); border-radius: 14px; padding: 22px 20px; box-shadow: 0 2px 10px rgba(3,46,34,.06); }
+  .gerbang { background: #fff; border: 1px solid var(--garis); border-radius: 14px; padding: 22px 20px; box-shadow: 0 2px 10px rgba(3,46,34,.06); margin-top: 16px; }
+  .pilihan { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  @media (max-width: 640px) { .pilihan { grid-template-columns: 1fr; } }
+  .pilih-btn { border: 2px solid var(--hijau-tua); background: #fff; color: var(--hijau-tua); border-radius: 12px; padding: 18px 14px; font-size: 18px; font-weight: 800; cursor: pointer; text-align: center; width: 100%; font-family: inherit; }
+  .pilih-btn small { display: block; font-size: 12.5px; font-weight: 600; color: var(--teks-redup); margin-top: 4px; }
+  .pilih-btn:hover, .pilih-btn.aktif { background: var(--hijau-tua); color: #fff; }
+  .pilih-btn:hover small, .pilih-btn.aktif small { color: var(--krem); }
+  .dua-panel { margin-top: 16px; }
+  .panel { display: none; background: #fff; border: 1px solid var(--garis); border-radius: 14px; padding: 22px 20px; box-shadow: 0 2px 10px rgba(3,46,34,.06); }
+  .panel.tampil { display: block; }
+  .kembali { display: inline-block; margin-bottom: 12px; font-size: 14px; font-weight: 700; color: var(--hijau-tua); background: none; border: none; cursor: pointer; padding: 0; font-family: inherit; }
+  .langkah { counter-reset: langkah; margin: 12px 0 4px; padding: 0; list-style: none; }
+  .langkah li { counter-increment: langkah; position: relative; padding: 10px 12px 10px 46px; border: 1px solid var(--garis); border-radius: 10px; margin-bottom: 8px; line-height: 1.55; }
+  .langkah li::before { content: counter(langkah); position: absolute; left: 12px; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: var(--hijau-tua); color: #fff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
   .panel .siapa { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--emas); margin: 0 0 6px; }
   .panel ul { margin: 10px 0 0; padding-left: 20px; line-height: 1.6; }
   .panel li { margin-bottom: 7px; }
@@ -89,8 +100,18 @@
   <h1>Ketentuan Tulisan: Alumni dan Mahasiswa</h1>
   <p class="redup">Dua jalur menulis di web Ma'had Aly DDI Mangkoso. Tulisan yang paling ditunggu pada kedua jalur adalah Fiqh Kontemporer. Perbedaan kedua jalur hanya pada cara bekerja dan cara mengirim, selebihnya ketentuannya sama-sama menuntut tulisan asli dengan dalil dan rujukan yang jelas.</p>
 
+  <section class="gerbang" id="gerbang">
+    <h2 style="margin:0">Sudah baca rulesnya? Pilih dulu siapa kamu.</h2>
+    <p class="redup" style="margin:8px 0 0">Klik jalurmu. Alumni hanya melihat ketentuan dan cara kirim untuk alumni, mahasiswa hanya melihat ketentuan dan cara kirim untuk mahasiswa.</p>
+    <div class="pilihan">
+      <button type="button" class="pilih-btn" id="btn-alumni">Saya Alumni<small>Menulis perorangan</small></button>
+      <button type="button" class="pilih-btn" id="btn-mahasiswa">Saya Mahasiswa<small>Menulis berkelompok, isi formulir kelompok</small></button>
+    </div>
+  </section>
+
   <div class="dua-panel">
     <section class="panel" id="panel-alumni">
+      <button type="button" class="kembali" data-kembali>&larr; Ganti jalur</button>
       <p class="siapa">Panel Alumni</p>
       <h2>Rules Tulisan Alumni</h2>
       <p class="redup">Ditulis perorangan. Jenis tulisan: Fiqh Kontemporer, Esai Refleksi, Kajian Kitab, Karya Gurutta atau Kalam Hikmah Gurutta, dan Pengalaman bersama Anregurutta.</p>
@@ -107,6 +128,7 @@
     </section>
 
     <section class="panel" id="panel-mahasiswa">
+      <button type="button" class="kembali" data-kembali>&larr; Ganti jalur</button>
       <p class="siapa">Panel Mahasiswa</p>
       <h2>Rules Tulisan Mahasiswa</h2>
       <p class="redup">Ditulis berkelompok: 28 kelompok campuran Sanah Ula, Tsani, dan Salis, satu kelompok 3 orang, satu kelompok satu tulisan. Tujuh tema fiqh: Fiqh Mar'ah, Fiqh Muamalah, Fiqh Jinayat, Fiqh Ibadah 1 (Thaharah), Fiqh Ibadah 2 (Salat), Fiqh Ibadah 3 (Zakat dan Puasa), Fiqh Ibadah 4 (Haji dan Umrah).</p>
@@ -121,12 +143,20 @@
         <li>Bahasa naskah boleh Arab fusha atau Bahasa Indonesia.</li>
         <li>Berkas Word (.doc atau .docx) berukuran tidak lebih dari 10 MB.</li>
       </ul>
-      <p class="redup">Pengiriman: isi Formulir Kelompok dan unggah tulisan lewat laman kelompok. Tulisan diaudit redaksi; keputusan terbit ada pada dosen.</p>
+      <h3 style="margin:18px 0 4px">Kelompokmu mengirim dengan cara ini</h3>
+      <ol class="langkah">
+        <li><strong>Bentuk kelompokmu.</strong> Satu kelompok 3 orang, boleh campuran Sanah Ula, Tsani, dan Salis. Pilih satu dari tujuh tema fiqh.</li>
+        <li><strong>Daftarkan kelompokmu.</strong> Ketua kelompok mengisi Formulir Kelompok: tema, nomor kelompok, nama ketua dan nomor WhatsApp ketua, nama dua anggota beserta sanahnya, judul sementara, dan isu yang dipilih.</li>
+        <li><strong>Pilih satu isu</strong> dari menu tema kelompokmu, lalu telusuri dasar hukumnya pada kitab: bab, juz, dan halamannya dicatat persis.</li>
+        <li><strong>Tulis bersama</strong> mengikuti rules di atas, lalu periksa lagi sebelum mengirim: judul, identitas lengkap, abstrak dan kata kunci, dalil dan rujukan, daftar pustaka.</li>
+        <li><strong>Kirim tulisan di formulir bawah laman ini</strong> dalam format Word, lengkap dengan identitas pengirim dan nomor WhatsApp. Satu kelompok mengirim satu tulisan.</li>
+        <li><strong>Sesudah terkirim,</strong> tulisanmu diaudit redaksi. Bila ada yang harus diperbaiki, redaksi menghubungimu lewat nomor WhatsApp yang kamu tulis. Keputusan terbit ada pada dosen.</li>
+      </ol>
       <a class="tombol" href="https://docs.google.com/forms/d/e/1FAIpQLSehqt0h1AOeH6yTPovNZMw0jhEWSWeulKpKys4vF0kKE_ygZA/viewform">Isi Formulir Kelompok</a>
     </section>
   </div>
 
-  <div class="beda">
+  <div class="beda" id="kotak-beda" style="display:none">
     <strong>Di mana bedanya?</strong> Hanya dua: alumni menulis perorangan, sedangkan mahasiswa menulis berkelompok dan memakai Formulir Kelompok. Keduanya mengirim tulisan lewat formulir Kirim Tulisan di laman ini. Selebihnya sama: tulisan asli, dalil dan rujukan yang jelas, dan Fiqh Kontemporer sebagai tulisan yang paling ditunggu.
   </div>
 
@@ -263,6 +293,35 @@
         btn.textContent = "Kirim Tulisan";
       });
   });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var panelAlumni = document.getElementById("panel-alumni");
+  var panelMahasiswa = document.getElementById("panel-mahasiswa");
+  var btnAlumni = document.getElementById("btn-alumni");
+  var btnMahasiswa = document.getElementById("btn-mahasiswa");
+  var beda = document.getElementById("kotak-beda");
+  function tampil(jalur) {
+    panelAlumni.classList.toggle("tampil", jalur === "alumni");
+    panelMahasiswa.classList.toggle("tampil", jalur === "mahasiswa");
+    btnAlumni.classList.toggle("aktif", jalur === "alumni");
+    btnMahasiswa.classList.toggle("aktif", jalur === "mahasiswa");
+    beda.style.display = jalur ? "block" : "none";
+    try {
+      if (jalur) { history.replaceState(null, "", "#" + jalur); }
+      else { history.replaceState(null, "", location.pathname); }
+    } catch (e) {}
+  }
+  btnAlumni.addEventListener("click", function () { tampil("alumni"); });
+  btnMahasiswa.addEventListener("click", function () { tampil("mahasiswa"); });
+  var kembali = document.querySelectorAll("[data-kembali]");
+  for (var i = 0; i < kembali.length; i++) {
+    kembali[i].addEventListener("click", function () { tampil(""); });
+  }
+  if (location.hash === "#alumni") { tampil("alumni"); }
+  if (location.hash === "#mahasiswa") { tampil("mahasiswa"); }
 })();
 </script>
 </body>
