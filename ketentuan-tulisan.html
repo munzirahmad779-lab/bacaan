@@ -390,12 +390,14 @@
   function jalurTersimpan() {
     try { return localStorage.getItem(KUNCI_JALUR); } catch (e) { return null; }
   }
+  var kirimSection = document.getElementById("kirim-tulisan");
   function tampil(jalur) {
     panelAlumni.classList.toggle("tampil", jalur === "alumni");
     panelMahasiswa.classList.toggle("tampil", jalur === "mahasiswa");
     btnAlumni.classList.toggle("aktif", jalur === "alumni");
     btnMahasiswa.classList.toggle("aktif", jalur === "mahasiswa");
-    beda.style.display = jalur ? "block" : "none";
+    beda.style.display = jalur ? "none" : "block";
+    kirimSection.style.display = jalur === "alumni" ? "block" : "none";
     var simpan = jalurTersimpan();
     if (simpan === "alumni" || simpan === "mahasiswa") {
       var lain = simpan === "alumni" ? btnMahasiswa : btnAlumni;
@@ -419,6 +421,7 @@
   } else {
     var awal = jalurTersimpan();
     if (awal === "alumni" || awal === "mahasiswa") { tampil(awal); }
+    else { tampil(""); }
   }
 
   var SB = "https://ymxijorgoucpsxgcvtgu.supabase.co";
