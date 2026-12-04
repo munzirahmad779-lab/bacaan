@@ -161,6 +161,7 @@
         <h3 style="margin:0 0 4px">Panel Pendaftaran Kelompok</h3>
         <p class="redup">Satu perwakilan saja yang mengisi untuk satu kelompok. Satu kelompok tepat 3 orang. Pendaftaran ditutup sesudah 28 kelompok terdaftar, dari hitungan 84 mahasantri Sanah Ula, Tsani, dan Salis dibagi tepat 3 orang. Nomor kelompokmu muncul otomatis sesudah formulir terkirim.</p>
         <p id="hitung-kelompok" class="redup">Memuat jumlah kelompok terdaftar...</p>
+        <p id="kuota-tema" class="redup">Memuat kuota tema...</p>
       <form id="form-kelompok" novalidate>
         <div class="fld">
           <label for="g-tema">Tema kelompok</label>
@@ -483,6 +484,22 @@
     gambarDaftar();
     document.getElementById("panel-kirim-kelompok").scrollIntoView({ behavior: "smooth", block: "center" });
   }
+  var DAFTAR_TEMA = ["Fiqh Mar'ah", "Fiqh Muamalah", "Fiqh Jinayat", "Fiqh Ibadah 1 (Thaharah)", "Fiqh Ibadah 2 (Salat)", "Fiqh Ibadah 3 (Zakat dan Puasa)", "Fiqh Ibadah 4 (Haji dan Umrah)"];
+  function segarkanKuota() {
+    var hitung = {};
+    dataKelompok.forEach(function (g) { hitung[g.tema] = (hitung[g.tema] || 0) + 1; });
+    var bagian = DAFTAR_TEMA.map(function (t) { return t.replace("Fiqh ", "") + ": " + (hitung[t] || 0) + "/4"; });
+    document.getElementById("kuota-tema").textContent = "Kuota per tema, maksimal 4 kelompok per tema: " + bagian.join(" \u2022 ");
+    var sel = document.getElementById("g-tema");
+    for (var i = 0; i < sel.options.length; i++) {
+      var o = sel.options[i];
+      if (DAFTAR_TEMA.indexOf(o.value) >= 0) {
+        var penuh = (hitung[o.value] || 0) >= 4;
+        o.disabled = penuh;
+        o.textContent = o.value + (penuh ? " (kuota penuh)" : "");
+      }
+    }
+  }
   function ambilKelompok() {
     return fetch(TABEL + "?select=id,tema,nama_ketua,sanah_ketua,anggota_1,sanah_1,anggota_2,sanah_2,created_at&order=created_at.asc", {
       headers: { apikey: KUNCI_PUBLIK, Authorization: "Bearer " + KUNCI_PUBLIK }
@@ -490,6 +507,7 @@
       dataKelompok = Array.isArray(rows) ? rows : [];
       hitungEl.textContent = "Terdaftar " + dataKelompok.length + " dari " + MAKS + " kelompok.";
       gambarDaftar();
+      segarkanKuota();
       return dataKelompok;
     }).catch(function () {
       hitungEl.textContent = "Jumlah kelompok belum bisa dimuat. Periksa koneksimu.";
@@ -545,7 +563,8 @@
         });
       }
       var pesanErr = (res.j && res.j.message) ? String(res.j.message) : "Pendaftaran belum berhasil. Coba lagi.";
-      if (pesanErr.indexOf("penuh") >= 0) { pesanErr = "Pendaftaran kelompok sudah penuh: 28 kelompok terdaftar."; }
+      if (pesanErr.indexOf("Kuota tema") >= 0) { pesanErr = pesanErr; }
+      else if (pesanErr.indexOf("penuh") >= 0) { pesanErr = "Pendaftaran kelompok sudah penuh: 28 kelompok terdaftar."; }
       pesanKelompok(false, pesanErr);
       btnK.disabled = false;
       btnK.textContent = "Daftarkan Kelompok";
