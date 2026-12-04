@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ketentuan Tulisan Alumni dan Mahasiswa — Ma'had Aly DDI Mangkoso</title>
+<meta name="theme-color" content="#0b4a25">
+<style>
+  :root {
+    --hijau-tua: #0b4a25; --hijau: #064e3b; --hijau-gelap: #032e22;
+    --krem: #f4e8c1; --krem-muda: #faf6ea; --garis: #ddd6c4;
+    --teks: #1c2321; --teks-redup: #5a6660; --merah: #9c2b2b; --emas: #8a6d1d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; background: var(--krem-muda); color: var(--teks); }
+  /* ===== Header meniru web utama Ma'had Aly ===== */
+  .situs-header { background: linear-gradient(135deg, var(--hijau-gelap) 0%, var(--hijau-tua) 55%, var(--hijau) 100%); color: #fff; border-bottom: 4px solid var(--krem); }
+  .situs-header .dalam { max-width: 1080px; margin: 0 auto; padding: 14px 16px 10px; display: flex; align-items: center; gap: 14px; }
+  .situs-header img.logo { width: 56px; height: 56px; object-fit: contain; flex: none; }
+  .situs-header .nama { line-height: 1.15; }
+  .situs-header .nama .besar { font-size: 21px; font-weight: 800; letter-spacing: .01em; }
+  .situs-header .nama .kecil { font-size: 12.5px; color: var(--krem); letter-spacing: .06em; text-transform: uppercase; margin-top: 3px; }
+  .situs-nav { max-width: 1080px; margin: 0 auto; padding: 0 16px 12px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .situs-nav a { color: #e9f2ec; text-decoration: none; font-size: 14.5px; font-weight: 600; padding: 4px 2px; }
+  .situs-nav a:hover { color: var(--krem); text-decoration: underline; }
+  .situs-nav a.aktif { color: var(--krem); border-bottom: 2px solid var(--krem); }
+  /* ===== Isi ===== */
+  main { max-width: 1080px; margin: 0 auto; padding: 22px 16px 56px; }
+  .label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--emas); font-weight: 700; margin: 0 0 8px; }
+  h1 { font-size: 25px; margin: 0 0 6px; line-height: 1.3; }
+  h2 { font-size: 20px; margin: 0 0 4px; line-height: 1.35; color: var(--hijau-tua); }
+  p { line-height: 1.6; }
+  .redup { color: var(--teks-redup); font-size: 14.5px; }
+  .dua-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; align-items: start; }
+  @media (max-width: 720px) { .dua-panel { grid-template-columns: 1fr; } }
+  .panel { background: #fff; border: 1px solid var(--garis); border-radius: 14px; padding: 22px 20px; box-shadow: 0 2px 10px rgba(3,46,34,.06); }
+  .panel .siapa { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--emas); margin: 0 0 6px; }
+  .panel ul { margin: 10px 0 0; padding-left: 20px; line-height: 1.6; }
+  .panel li { margin-bottom: 7px; }
+  .sorotan { border: 1.5px solid var(--emas); border-radius: 10px; padding: 10px 12px; margin-top: 12px; background: #fdfaf0; font-size: 14.5px; line-height: 1.55; }
+  .tombol { display: inline-block; margin-top: 14px; background: var(--hijau-tua); color: #fff; text-decoration: none; font-weight: 700; padding: 11px 18px; border-radius: 10px; font-size: 15px; border: none; cursor: pointer; }
+  .tombol:hover { background: var(--hijau); }
+  .beda { margin-top: 16px; background: #fff; border: 1px dashed var(--hijau-tua); border-radius: 14px; padding: 16px 20px; line-height: 1.6; }
+  /* ===== Formulir kirim tulisan ===== */
+  .kartu-kirim { margin-top: 16px; background: #fff; border: 1px solid var(--garis); border-radius: 14px; padding: 24px 22px; box-shadow: 0 2px 10px rgba(3,46,34,.06); }
+  .fld { margin-bottom: 14px; }
+  .fld label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 5px; }
+  .fld .petunjuk { font-weight: 400; color: var(--teks-redup); font-size: 13px; }
+  .fld input[type="text"], .fld input[type="tel"], .fld select { width: 100%; font-size: 16px; padding: 11px 13px; border: 1.5px solid var(--garis); border-radius: 10px; background: #fff; color: var(--teks); }
+  .fld input[type="file"] { width: 100%; font-size: 15px; padding: 10px 0; }
+  .cek { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 4px; line-height: 1.55; font-size: 14.5px; }
+  .cek input { width: 19px; height: 19px; flex: none; margin-top: 2px; }
+  .tombol-kirim { display: block; width: 100%; text-align: center; background: var(--hijau-tua); color: #fff; border: none; font-size: 16.5px; font-weight: 700; padding: 14px 16px; border-radius: 10px; margin-top: 14px; cursor: pointer; }
+  .tombol-kirim:hover { background: var(--hijau); }
+  .tombol-kirim:disabled { opacity: .55; cursor: default; }
+  .pesan { margin-top: 16px; border-radius: 10px; padding: 14px 16px; line-height: 1.6; font-size: 15px; display: none; }
+  .pesan.ok { display: block; background: #e2f2e6; border: 1px solid var(--hijau-tua); }
+  .pesan.gagal { display: block; background: #fbe7e7; border: 1px solid var(--merah); }
+  .kode-besar { font-size: 21px; font-weight: 800; letter-spacing: .03em; color: var(--hijau-tua); }
+  footer { max-width: 1080px; margin: 0 auto; padding: 0 16px 40px; color: var(--teks-redup); font-size: 13.5px; line-height: 1.6; text-align: center; }
+  footer a { color: var(--hijau-tua); }
+</style>
+</head>
+<body>
+
+<header class="situs-header">
+  <div class="dalam">
+    <img class="logo" src="logo-mahadaly.png" alt="Logo Ma'had Aly DDI Mangkoso">
+    <div class="nama">
+      <div class="besar">Ma'had Aly DDI Mangkoso</div>
+      <div class="kecil">Pendidikan Tinggi Kader Ulama</div>
+    </div>
+  </div>
+  <nav class="situs-nav">
+    <a href="https://mahadaly-ddimangkoso.ac.id/">Beranda</a>
+    <a href="https://mahadaly-ddimangkoso.ac.id/profil">Profil</a>
+    <a href="https://mahadaly-ddimangkoso.ac.id/akademik">Akademik</a>
+    <a href="https://mahadaly-ddimangkoso.ac.id/pengajian">Pengajian</a>
+    <a href="https://mahadaly-ddimangkoso.ac.id/berita">Berita</a>
+    <a href="https://mahadaly-ddimangkoso.ac.id/artikel">Artikel</a>
+    <a href="ketentuan-tulisan.html" class="aktif">Ketentuan Tulisan</a>
+    <a href="kelompok-fiqh.html">Kelompok Fiqh</a>
+  </nav>
+</header>
+
+<main>
+  <p class="label">Ma'had Aly DDI Mangkoso</p>
+  <h1>Ketentuan Tulisan: Alumni dan Mahasiswa</h1>
+  <p class="redup">Dua jalur menulis di web Ma'had Aly DDI Mangkoso. Tulisan yang paling ditunggu pada kedua jalur adalah Fiqh Kontemporer. Perbedaan kedua jalur hanya pada cara bekerja dan cara mengirim, selebihnya ketentuannya sama-sama menuntut tulisan asli dengan dalil dan rujukan yang jelas.</p>
+
+  <div class="dua-panel">
+    <section class="panel" id="panel-alumni">
+      <p class="siapa">Panel Alumni</p>
+      <h2>Rules Tulisan Alumni</h2>
+      <p class="redup">Ditulis perorangan. Jenis tulisan: Fiqh Kontemporer, Esai Refleksi, Kajian Kitab, Karya Gurutta atau Kalam Hikmah Gurutta, dan Pengalaman bersama Anregurutta.</p>
+      <div class="sorotan">Tulisan yang paling ditunggu: <strong>Fiqh Kontemporer</strong>.</div>
+      <ul>
+        <li>Berkas Word atau PDF, rapi dan mudah dibaca.</li>
+        <li>Nama lengkap, angkatan, dan nomor WhatsApp ditulis di awal berkas.</li>
+        <li>Fiqh Kontemporer: cantumkan masalah, dalil, dan rujukan kitab atau sumber.</li>
+        <li>Kajian Kitab: sebutkan nama kitab, pengarang, dan bab yang dikaji.</li>
+        <li>Kalam Hikmah Gurutta dan Pengalaman bersama Anregurutta: sebutkan nama gurutta dan keterangan kejadian.</li>
+        <li>Tulisan adalah karya sendiri.</li>
+      </ul>
+      <p class="redup">Pengiriman: unggah berkas lewat formulir Kirim Tulisan di bagian bawah laman ini.</p>
+    </section>
+
+    <section class="panel" id="panel-mahasiswa">
+      <p class="siapa">Panel Mahasiswa</p>
+      <h2>Rules Tulisan Mahasiswa</h2>
+      <p class="redup">Ditulis berkelompok: 28 kelompok campuran Sanah Ula, Tsani, dan Salis, satu kelompok 3 orang, satu kelompok satu tulisan. Tujuh tema fiqh: Fiqh Mar'ah, Fiqh Muamalah, Fiqh Jinayat, Fiqh Ibadah 1 (Thaharah), Fiqh Ibadah 2 (Salat), Fiqh Ibadah 3 (Zakat dan Puasa), Fiqh Ibadah 4 (Haji dan Umrah).</p>
+      <div class="sorotan">Tulisan yang ditulis: <strong>Fiqh Kontemporer</strong>, satu isu dari tema kelompoknya.</div>
+      <ul>
+        <li>Isu dipilih dari menu tema kelompoknya, atau usul lain yang disetujui dosen.</li>
+        <li>Struktur tulisan: judul, identitas semua anggota dan nama kelompok, abstrak sekitar 200 sampai 300 kata dengan kata kunci 3 sampai 5 frasa, pendahuluan, metode yang disebut dan tampak langkahnya, pembahasan, penutup, dan daftar pustaka.</li>
+        <li>Ayat disebut nama surah dan nomor ayatnya dan teksnya cocok dengan mushaf; hadis disebut kitab sumbernya dan statusnya dibahas bila menjadi penopang utama; kutipan kitab disebut pengarang, judul, juz, dan halaman secara persis.</li>
+        <li>Pendapat ulama disajikan dengan konteks mazhabnya dan khilaf yang masyhur disebutkan.</li>
+        <li>Setiap tulisan wajib mempunyai rujukan yang valid dan benar-benar ada; fakta kontemporer yang ditulis bisa ditunjuk sumbernya.</li>
+        <li>Dilarang mengarang referensi, dalil, dan data, dan dilarang mengirim teks salin tempel tanpa olahan.</li>
+        <li>Bahasa naskah boleh Arab fusha atau Bahasa Indonesia.</li>
+        <li>Berkas Word (.doc atau .docx) berukuran tidak lebih dari 10 MB.</li>
+      </ul>
+      <p class="redup">Pengiriman: isi Formulir Kelompok dan unggah tulisan lewat laman kelompok. Tulisan diaudit redaksi; keputusan terbit ada pada dosen.</p>
+      <a class="tombol" href="https://docs.google.com/forms/d/e/1FAIpQLSehqt0h1AOeH6yTPovNZMw0jhEWSWeulKpKys4vF0kKE_ygZA/viewform">Isi Formulir Kelompok</a>
+    </section>
+  </div>
+
+  <div class="beda">
+    <strong>Di mana bedanya?</strong> Hanya dua: alumni menulis perorangan, sedangkan mahasiswa menulis berkelompok dan memakai Formulir Kelompok. Keduanya mengirim tulisan lewat formulir Kirim Tulisan di laman ini. Selebihnya sama: tulisan asli, dalil dan rujukan yang jelas, dan Fiqh Kontemporer sebagai tulisan yang paling ditunggu.
+  </div>
+
+  <section class="kartu-kirim" id="kirim-tulisan">
+    <p class="label">Kirim Tulisan</p>
+    <h2>Sudah baca rulesnya? Kirim tulisan di sini dalam format Word</h2>
+    <p class="redup">Formulir ini untuk alumni perorangan dan kelompok mahasiswa. Isi data pengirim, lampirkan berkas Word tulisanmu, lalu tekan tombol Kirim Tulisan. Naskahmu langsung tercatat di redaksi dan berkasnya diteruskan ke email Dewan Redaksi. Simpan kode pelacakan yang muncul sesudah pengiriman berhasil.</p>
+    <form id="form-kirim" novalidate>
+      <div class="fld">
+        <label for="f-nama">Nama lengkap pengirim</label>
+        <input type="text" id="f-nama" name="nama" required autocomplete="name" placeholder="Nama lengkapmu">
+        <span class="petunjuk">Untuk kelompok mahasiswa, isi nama ketua kelompok.</span>
+      </div>
+      <div class="fld">
+        <label for="f-hp">Nomor WhatsApp aktif</label>
+        <input type="tel" id="f-hp" name="hp" required autocomplete="tel" placeholder="Contoh: 081234567890">
+        <span class="petunjuk">Nomor ini yang dihubungi redaksi bila ada catatan untuk tulisanmu.</span>
+      </div>
+      <div class="fld">
+        <label for="f-sebagai">Saya mengirim sebagai</label>
+        <select id="f-sebagai" name="sebagai">
+          <option value="Alumni (perorangan)">Alumni (perorangan)</option>
+          <option value="Kelompok Mahasiswa">Kelompok Mahasiswa</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label for="f-kelompok">Nama kelompok dan tema fiqh</label>
+        <input type="text" id="f-kelompok" name="kelompok" required placeholder="Contoh: Kelompok 5, Tema Fiqh Muamalah">
+        <span class="petunjuk">Untuk alumni perorangan, tulis angkatanmu, contoh: Alumni Angkatan 3.</span>
+      </div>
+      <div class="fld">
+        <label for="f-judul">Judul tulisan</label>
+        <input type="text" id="f-judul" name="judul" required maxlength="200" placeholder="Judul tulisanmu, maksimal 200 karakter">
+      </div>
+      <div class="fld">
+        <label for="f-file">Berkas tulisan (Word)</label>
+        <input type="file" id="f-file" name="file" required accept=".doc,.docx">
+        <span class="petunjuk">Format .doc atau .docx, ukuran maksimal 10 MB.</span>
+      </div>
+      <label class="cek">
+        <input type="checkbox" id="f-asli" name="originalitas" value="true">
+        <span>Saya menyatakan tulisan ini karya asli saya atau kelompok saya, bebas plagiarisme, dan belum pernah diterbitkan di media lain.</span>
+      </label>
+      <button type="submit" class="tombol-kirim" id="btn-kirim">Kirim Tulisan</button>
+      <div class="pesan" id="kotak-pesan" role="status"></div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  Laman cabang resmi <a href="https://mahadaly-ddimangkoso.ac.id/">Ma'had Aly DDI Mangkoso</a>.<br>
+  Untuk ketentuan lengkap program kelompok fiqh kontemporer, buka <a href="kelompok-fiqh.html">Laman Kelompok Fiqh</a>.
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var API = "https://mahadaly-ddimangkoso.ac.id/api/submission/kelompok-fiqh";
+  var form = document.getElementById("form-kirim");
+  var btn = document.getElementById("btn-kirim");
+  var pesan = document.getElementById("kotak-pesan");
+
+  function tampilPesan(ok, html) {
+    pesan.className = "pesan " + (ok ? "ok" : "gagal");
+    pesan.innerHTML = html;
+    pesan.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var nama = document.getElementById("f-nama").value.trim();
+    var hp = document.getElementById("f-hp").value.trim();
+    var sebagai = document.getElementById("f-sebagai").value;
+    var kelompokIsi = document.getElementById("f-kelompok").value.trim();
+    var judul = document.getElementById("f-judul").value.trim();
+    var fileInput = document.getElementById("f-file");
+    var asli = document.getElementById("f-asli").checked;
+
+    if (!nama || !hp || !kelompokIsi || !judul) {
+      tampilPesan(false, "Semua kolom wajib diisi. Periksa kembali nama, nomor WhatsApp, kelompok atau angkatan, dan judul tulisanmu.");
+      return;
+    }
+    if (!fileInput.files || !fileInput.files.length) {
+      tampilPesan(false, "Berkas Word tulisanmu belum dipilih. Lampirkan dulu berkasnya.");
+      return;
+    }
+    var file = fileInput.files[0];
+    var namaBerkas = file.name.toLowerCase();
+    if (!(namaBerkas.endsWith(".doc") || namaBerkas.endsWith(".docx"))) {
+      tampilPesan(false, "Format berkas belum sesuai. Berkas harus berupa dokumen Microsoft Word (.doc atau .docx).");
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      tampilPesan(false, "Ukuran berkas melebihi 10 MB. Kecilkan dulu berkasnya, lalu coba lagi.");
+      return;
+    }
+    if (!asli) {
+      tampilPesan(false, "Centang dulu pernyataan keaslian tulisan sebelum mengirim.");
+      return;
+    }
+
+    var data = new FormData();
+    data.append("nama", nama);
+    data.append("hp", hp);
+    data.append("kelompok", sebagai + " - " + kelompokIsi);
+    data.append("judul", judul);
+    data.append("originalitas", "true");
+    data.append("file", file);
+
+    btn.disabled = true;
+    btn.textContent = "Mengirim, tunggu sebentar...";
+    pesan.className = "pesan";
+    pesan.innerHTML = "";
+
+    fetch(API, { method: "POST", body: data })
+      .then(function (r) {
+        return r.json().catch(function () { return { error: "Jawaban server tidak terbaca. Coba lagi." }; });
+      })
+      .then(function (hasil) {
+        if (hasil && hasil.success) {
+          tampilPesan(true,
+            "Tulisanmu berhasil terkirim ke redaksi.<br>Kode pelacakanmu: <span class=\"kode-besar\">" +
+            hasil.trackingCode + "</span><br>Simpan kode ini dan sampaikan ke dosenmu. Redaksi menghubungimu lewat nomor WhatsApp yang kamu isi bila ada catatan.");
+          form.reset();
+        } else {
+          tampilPesan(false, (hasil && hasil.error) ? hasil.error : "Pengiriman belum berhasil. Coba lagi.");
+        }
+      })
+      .catch(function () {
+        tampilPesan(false, "Pengiriman gagal karena gangguan sambungan. Periksa koneksimu, lalu coba lagi.");
+      })
+      .finally(function () {
+        btn.disabled = false;
+        btn.textContent = "Kirim Tulisan";
+      });
+  });
+})();
+</script>
+</body>
+</html>
