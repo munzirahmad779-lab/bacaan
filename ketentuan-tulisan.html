@@ -71,6 +71,9 @@
   .pilih-btn:disabled { opacity: .55; cursor: not-allowed; }
   .pilih-btn:disabled:hover { background: #fff; color: var(--hijau-tua); }
   .pilih-btn:disabled:hover small { color: var(--teks-redup); }
+  .subpanel { border: 1.5px solid var(--garis); border-radius: 12px; padding: 16px; margin-top: 18px; background: #fff; }
+  .item-kelompok { cursor: pointer; }
+  .item-kelompok.terpilih { border-color: var(--hijau-tua); background: #fdfaf0; }
   .item-kelompok { border: 1px solid var(--garis); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; line-height: 1.55; background: #fff; }
   .kode-besar { font-size: 21px; font-weight: 800; letter-spacing: .03em; color: var(--hijau-tua); }
   footer { max-width: 1080px; margin: 0 auto; padding: 0 16px 40px; color: var(--teks-redup); font-size: 13.5px; line-height: 1.6; text-align: center; }
@@ -151,12 +154,13 @@
         <li><strong>Daftarkan kelompokmu.</strong> Satu perwakilan mengisi formulir kelompok di panel ini: tema, nama ketua dan sanahnya, nomor WhatsApp ketua, dan nama dua anggota beserta sanahnya. Nomor kelompok muncul otomatis dan kelompokmu langsung tampil di daftar kelompok.</li>
         <li><strong>Pilih satu isu</strong> dari menu tema kelompokmu, lalu telusuri dasar hukumnya pada kitab: bab, juz, dan halamannya dicatat persis.</li>
         <li><strong>Tulis bersama</strong> mengikuti rules di atas, lalu periksa lagi sebelum mengirim: judul, identitas lengkap, abstrak dan kata kunci, dalil dan rujukan, daftar pustaka.</li>
-        <li><strong>Kirim tulisan di formulir bawah laman ini</strong> dalam format Word, lengkap dengan identitas pengirim dan nomor WhatsApp. Satu kelompok mengirim satu tulisan.</li>
+        <li><strong>Kirim tulisan lewat Panel Kirim Tulisan Kelompok</strong> di bawah panel pendaftaran: klik dulu namamu di kelompokmu untuk membuka link uploadnya, lalu kirim berkas Word lewat link itu kapan pun tulisan selesai. Satu kelompok mengirim satu tulisan.</li>
         <li><strong>Sesudah terkirim,</strong> tulisanmu diaudit redaksi. Bila ada yang harus diperbaiki, redaksi menghubungimu lewat nomor WhatsApp yang kamu tulis. Keputusan terbit ada pada dosen.</li>
       </ol>
-      <h3 style="margin:20px 0 4px">Isi Formulir Kelompok di Sini</h3>
-      <p class="redup">Satu perwakilan saja yang mengisi untuk satu kelompok. Satu kelompok tepat 3 orang. Pendaftaran ditutup sesudah 28 kelompok terdaftar, dari hitungan 84 mahasantri Sanah Ula, Tsani, dan Salis dibagi tepat 3 orang. Nomor kelompokmu muncul otomatis sesudah formulir terkirim, dan kelompokmu langsung tampil di daftar kelompok di bawah.</p>
-      <p id="hitung-kelompok" class="redup">Memuat jumlah kelompok terdaftar...</p>
+      <div class="subpanel" id="panel-daftar-kelompok">
+        <h3 style="margin:0 0 4px">Panel Pendaftaran Kelompok</h3>
+        <p class="redup">Satu perwakilan saja yang mengisi untuk satu kelompok. Satu kelompok tepat 3 orang. Pendaftaran ditutup sesudah 28 kelompok terdaftar, dari hitungan 84 mahasantri Sanah Ula, Tsani, dan Salis dibagi tepat 3 orang. Nomor kelompokmu muncul otomatis sesudah formulir terkirim.</p>
+        <p id="hitung-kelompok" class="redup">Memuat jumlah kelompok terdaftar...</p>
       <form id="form-kelompok" novalidate>
         <div class="fld">
           <label for="g-tema">Tema kelompok</label>
@@ -218,14 +222,20 @@
         <button type="submit" class="tombol-kirim" id="btn-kelompok">Daftarkan Kelompok</button>
         <div class="pesan" id="pesan-kelompok" role="status"></div>
       </form>
-      <div id="kotak-lanjut" class="sorotan" style="display:none">
-        Kelompokmu sudah terdaftar. Perwakilan kelompok meneruskan tautan ini ke teman sekelompoknya, supaya mereka bisa mengirim berkas tulisan kapan pun tulisan selesai:<br>
-        <strong>https://go.mahadaly-ddimangkoso.ac.id/kelompok-fiqh</strong>
       </div>
-      <h3 style="margin:22px 0 4px">Daftar Kelompok</h3>
-      <p class="redup" style="margin:0">Nama kelompok dan anggotanya tersembunyi. Tekan tombol ini untuk melihatnya.</p>
-      <button type="button" class="tombol" id="btn-lihat-kelompok">Lihat kelompok lain</button>
-      <div id="daftar-kelompok" style="display:none; margin-top:12px"></div>
+      <div class="subpanel" id="panel-kirim-kelompok">
+        <h3 style="margin:0 0 4px">Panel Kirim Tulisan Kelompok</h3>
+        <div id="kirim-terkunci">
+          <p class="redup" style="margin:0">Panel ini terkunci sampai kelompokmu selesai mendaftar.</p>
+          <p style="margin:10px 0 0"><strong>Kelompokmu sudah mendaftar?</strong> Klik namamu di kelompokmu di bawah ini untuk mengakses link upload tulisanmu.</p>
+        </div>
+        <div id="kirim-terbuka" style="display:none">
+          <p style="margin:0">Kelompokmu: <strong id="kelompok-terpilih-teks"></strong></p>
+          <a class="tombol" href="https://go.mahadaly-ddimangkoso.ac.id/kelompok-fiqh" target="_blank" rel="noopener">Buka Link Upload Tulisan</a>
+          <p class="redup">Teruskan link ini ke teman sekelompokmu, supaya tulisan bisa dikirim kapan pun sesudah selesai ditulis.</p>
+        </div>
+        <div id="daftar-kelompok" style="margin-top:12px"></div>
+      </div>
     </section>
   </div>
 
@@ -415,28 +425,63 @@
   var KUNCI_PUBLIK = "sb_publishable_8Y6NE0t_5z4Jo2u3G50bbQ_e1qTTOB-";
   var TABEL = SB + "/rest/v1/pendaftaran_kelompok_fiqh";
   var MAKS = 28;
+  var KUNCI_KELOMPOK = "kelompok-terpilih-mahadaly";
   var hitungEl = document.getElementById("hitung-kelompok");
   var daftarEl = document.getElementById("daftar-kelompok");
-  var btnLihat = document.getElementById("btn-lihat-kelompok");
   var dataKelompok = [];
+  var idTerpilih = null;
+  try { idTerpilih = localStorage.getItem(KUNCI_KELOMPOK); } catch (e) {}
   function esc(t) {
     var d = document.createElement("div");
     d.textContent = t == null ? "" : String(t);
     return d.innerHTML;
   }
+  function cariKelompok(id) {
+    for (var i = 0; i < dataKelompok.length; i++) {
+      if (dataKelompok[i].id === id) { return { g: dataKelompok[i], nomor: i + 1 }; }
+    }
+    return null;
+  }
+  function segarkanKirim() {
+    var terkunci = document.getElementById("kirim-terkunci");
+    var terbuka = document.getElementById("kirim-terbuka");
+    var teks = document.getElementById("kelompok-terpilih-teks");
+    var temuan = idTerpilih ? cariKelompok(idTerpilih) : null;
+    if (temuan) {
+      terkunci.style.display = "none";
+      terbuka.style.display = "block";
+      teks.textContent = "Kelompok " + temuan.nomor + " - " + temuan.g.tema + " (Ketua: " + temuan.g.nama_ketua + ")";
+    } else {
+      terkunci.style.display = "block";
+      terbuka.style.display = "none";
+    }
+  }
   function gambarDaftar() {
     if (!dataKelompok.length) {
       daftarEl.innerHTML = "<p class='redup'>Belum ada kelompok terdaftar.</p>";
+      segarkanKirim();
       return;
     }
     var html = "";
     dataKelompok.forEach(function (g, i) {
-      html += "<div class='item-kelompok'><strong>Kelompok " + (i + 1) + " - " + esc(g.tema) + "</strong><br>Ketua: " + esc(g.nama_ketua) + " (" + esc(g.sanah_ketua) + ")<br>Anggota: " + esc(g.anggota_1) + " (" + esc(g.sanah_1) + "), " + esc(g.anggota_2) + " (" + esc(g.sanah_2) + ")</div>";
+      var kelas = g.id === idTerpilih ? "item-kelompok terpilih" : "item-kelompok";
+      html += "<div class='" + kelas + "' data-id='" + g.id + "' role='button' tabindex='0'><strong>Kelompok " + (i + 1) + " - " + esc(g.tema) + "</strong><br>Ketua: " + esc(g.nama_ketua) + " (" + esc(g.sanah_ketua) + ")<br>Anggota: " + esc(g.anggota_1) + " (" + esc(g.sanah_1) + "), " + esc(g.anggota_2) + " (" + esc(g.sanah_2) + ")</div>";
     });
     daftarEl.innerHTML = html;
+    var items = daftarEl.querySelectorAll(".item-kelompok");
+    for (var k = 0; k < items.length; k++) {
+      items[k].addEventListener("click", function () { pilihKelompok(this.getAttribute("data-id")); });
+    }
+    segarkanKirim();
+  }
+  function pilihKelompok(id) {
+    idTerpilih = id;
+    try { localStorage.setItem(KUNCI_KELOMPOK, id); } catch (e) {}
+    gambarDaftar();
+    document.getElementById("panel-kirim-kelompok").scrollIntoView({ behavior: "smooth", block: "center" });
   }
   function ambilKelompok() {
-    return fetch(TABEL + "?select=tema,nama_ketua,sanah_ketua,anggota_1,sanah_1,anggota_2,sanah_2,created_at&order=created_at.asc", {
+    return fetch(TABEL + "?select=id,tema,nama_ketua,sanah_ketua,anggota_1,sanah_1,anggota_2,sanah_2,created_at&order=created_at.asc", {
       headers: { apikey: KUNCI_PUBLIK, Authorization: "Bearer " + KUNCI_PUBLIK }
     }).then(function (r) { return r.json(); }).then(function (rows) {
       dataKelompok = Array.isArray(rows) ? rows : [];
@@ -447,17 +492,10 @@
       hitungEl.textContent = "Jumlah kelompok belum bisa dimuat. Periksa koneksimu.";
     });
   }
-  btnLihat.addEventListener("click", function () {
-    var terbuka = daftarEl.style.display !== "none";
-    daftarEl.style.display = terbuka ? "none" : "block";
-    btnLihat.textContent = terbuka ? "Lihat kelompok lain" : "Sembunyikan daftar kelompok";
-    if (!terbuka) { ambilKelompok(); }
-  });
 
   var formK = document.getElementById("form-kelompok");
   var pesanK = document.getElementById("pesan-kelompok");
   var btnK = document.getElementById("btn-kelompok");
-  var kotakLanjut = document.getElementById("kotak-lanjut");
   function pesanKelompok(ok, html) {
     pesanK.className = "pesan " + (ok ? "ok" : "gagal");
     pesanK.innerHTML = html;
@@ -488,10 +526,19 @@
       return r.json().then(function (j) { return { ok: r.ok, j: j }; });
     }).then(function (res) {
       if (res.ok) {
+        var idBaru = (res.j && res.j[0] && res.j[0].id) ? res.j[0].id : null;
         return ambilKelompok().then(function () {
-          pesanKelompok(true, "Kelompokmu terdaftar sebagai <strong>Kelompok " + dataKelompok.length + "</strong> (" + esc(data.tema) + "). Simpan nomor kelompok ini.");
-          kotakLanjut.style.display = "block";
+          if (idBaru) {
+            idTerpilih = idBaru;
+            try { localStorage.setItem(KUNCI_KELOMPOK, idBaru); } catch (e) {}
+            gambarDaftar();
+          }
+          var temuan = idBaru ? cariKelompok(idBaru) : null;
+          pesanKelompok(true, "Kelompokmu terdaftar" + (temuan ? " sebagai <strong>Kelompok " + temuan.nomor + "</strong> (" + esc(data.tema) + ")" : "") + ". Panel Kirim Tulisan Kelompok di bawah sudah terbuka untuk kelompokmu.");
           formK.reset();
+          btnK.disabled = false;
+          btnK.textContent = "Daftarkan Kelompok";
+          document.getElementById("panel-kirim-kelompok").scrollIntoView({ behavior: "smooth", block: "center" });
         });
       }
       var pesanErr = (res.j && res.j.message) ? String(res.j.message) : "Pendaftaran belum berhasil. Coba lagi.";
