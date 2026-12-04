@@ -402,10 +402,14 @@
   }
   btnAlumni.addEventListener("click", function () { pilih("alumni"); });
   btnMahasiswa.addEventListener("click", function () { pilih("mahasiswa"); });
-  var awal = jalurTersimpan();
-  if (awal === "alumni" || awal === "mahasiswa") { tampil(awal); }
-  else if (location.hash === "#alumni") { tampil("alumni"); }
-  else if (location.hash === "#mahasiswa") { tampil("mahasiswa"); }
+  var dariHash = location.hash === "#mahasiswa" ? "mahasiswa" : (location.hash === "#alumni" ? "alumni" : null);
+  if (dariHash) {
+    try { localStorage.setItem(KUNCI_JALUR, dariHash); } catch (e) {}
+    tampil(dariHash);
+  } else {
+    var awal = jalurTersimpan();
+    if (awal === "alumni" || awal === "mahasiswa") { tampil(awal); }
+  }
 
   var SB = "https://ymxijorgoucpsxgcvtgu.supabase.co";
   var KUNCI_PUBLIK = "sb_publishable_8Y6NE0t_5z4Jo2u3G50bbQ_e1qTTOB-";
