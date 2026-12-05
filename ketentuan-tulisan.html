@@ -266,6 +266,20 @@
           <option value="Kelompok Mahasiswa">Kelompok Mahasiswa</option>
         </select>
       </div>
+      <div class="fld" id="fld-angkatan">
+        <label for="f-angkatan">Angkatan</label>
+        <select id="f-angkatan" name="angkatan" required>
+          <option value="">Pilih angkatanmu</option>
+          <option value="Angkatan 1">Angkatan 1</option>
+          <option value="Angkatan 2">Angkatan 2</option>
+          <option value="Angkatan 3">Angkatan 3</option>
+          <option value="Angkatan 4">Angkatan 4</option>
+          <option value="Angkatan 5">Angkatan 5</option>
+          <option value="Angkatan 6">Angkatan 6</option>
+          <option value="Angkatan 7">Angkatan 7</option>
+        </select>
+        <span class="petunjuk">Khusus pengirim alumni perorangan, wajib dipilih.</span>
+      </div>
       <div class="fld">
         <label for="f-kelompok">Nama kelompok dan tema fiqh</label>
         <input type="text" id="f-kelompok" name="kelompok" required placeholder="Contoh: Kelompok 5, Tema Fiqh Muamalah">
@@ -314,6 +328,10 @@
     var nama = document.getElementById("f-nama").value.trim();
     var hp = document.getElementById("f-hp").value.trim();
     var sebagai = document.getElementById("f-sebagai").value;
+    var angkatanWrap = document.getElementById("fld-angkatan");
+    var angkatanSel = document.getElementById("f-angkatan");
+    var angkatanAktif = !!(angkatanWrap && angkatanWrap.style.display !== "none");
+    var angkatan = angkatanSel ? angkatanSel.value : "";
     var kelompokIsi = document.getElementById("f-kelompok").value.trim();
     var judul = document.getElementById("f-judul").value.trim();
     var fileInput = document.getElementById("f-file");
@@ -321,6 +339,10 @@
 
     if (!nama || !hp || !kelompokIsi || !judul) {
       tampilPesan(false, "Semua kolom wajib diisi. Periksa kembali nama, nomor WhatsApp, kelompok atau angkatan, dan judul tulisanmu.");
+      return;
+    }
+    if (angkatanAktif && !angkatan) {
+      tampilPesan(false, "Angkatan belum dipilih. Pengirim alumni wajib memilih angkatan 1 sampai 7.");
       return;
     }
     if (!fileInput.files || !fileInput.files.length) {
@@ -345,6 +367,8 @@
     var data = new FormData();
     data.append("nama", nama);
     data.append("hp", hp);
+    data.append("sebagai", sebagai);
+    if (angkatan) { data.append("angkatan", angkatan); }
     data.append("kelompok", sebagai + " - " + kelompokIsi);
     data.append("judul", judul);
     data.append("originalitas", "true");
@@ -392,6 +416,8 @@
     try { return localStorage.getItem(KUNCI_JALUR); } catch (e) { return null; }
   }
   var kirimSection = document.getElementById("kirim-tulisan");
+  var fldAngkatan = document.getElementById("fld-angkatan");
+  var selAngkatan = document.getElementById("f-angkatan");
   function tampil(jalur) {
     panelAlumni.classList.toggle("tampil", jalur === "alumni");
     panelMahasiswa.classList.toggle("tampil", jalur === "mahasiswa");
@@ -399,6 +425,12 @@
     btnMahasiswa.classList.toggle("aktif", jalur === "mahasiswa");
     beda.style.display = jalur ? "none" : "block";
     kirimSection.style.display = jalur === "alumni" ? "block" : "none";
+    if (fldAngkatan && selAngkatan) {
+      var alumniAktif = jalur === "alumni";
+      fldAngkatan.style.display = alumniAktif ? "block" : "none";
+      selAngkatan.required = alumniAktif;
+      if (!alumniAktif) { selAngkatan.value = ""; }
+    }
     var simpan = jalurTersimpan();
     if (simpan === "alumni" || simpan === "mahasiswa") {
       var lain = simpan === "alumni" ? btnMahasiswa : btnAlumni;
