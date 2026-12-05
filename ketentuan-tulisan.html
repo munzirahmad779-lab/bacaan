@@ -58,7 +58,7 @@
   .fld { margin-bottom: 14px; }
   .fld label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 5px; }
   .fld .petunjuk { font-weight: 400; color: var(--teks-redup); font-size: 13px; }
-  .fld input[type="text"], .fld input[type="tel"], .fld select { width: 100%; font-size: 16px; padding: 11px 13px; border: 1.5px solid var(--garis); border-radius: 10px; background: #fff; color: var(--teks); }
+  .fld input[type="text"], .fld input[type="tel"], .fld input[type="email"], .fld select { width: 100%; font-size: 16px; padding: 11px 13px; border: 1.5px solid var(--garis); border-radius: 10px; background: #fff; color: var(--teks); }
   .fld input[type="file"] { width: 100%; font-size: 15px; padding: 10px 0; }
   .cek { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 4px; line-height: 1.55; font-size: 14.5px; }
   .cek input { width: 19px; height: 19px; flex: none; margin-top: 2px; }
@@ -260,6 +260,11 @@
         <span class="petunjuk">Nomor ini yang dihubungi redaksi bila ada catatan untuk tulisanmu.</span>
       </div>
       <div class="fld">
+        <label for="f-email">Email kampus</label>
+        <input type="email" id="f-email" name="email" required autocomplete="email" placeholder="Alamat email kampusmu">
+        <span class="petunjuk">Isi email kampusmu sendiri. Email ini yang tercatat pada kirimanmu di redaksi.</span>
+      </div>
+      <div class="fld">
         <label for="f-sebagai">Saya mengirim sebagai</label>
         <select id="f-sebagai" name="sebagai">
           <option value="Alumni (perorangan)">Alumni (perorangan)</option>
@@ -327,6 +332,7 @@
     ev.preventDefault();
     var nama = document.getElementById("f-nama").value.trim();
     var hp = document.getElementById("f-hp").value.trim();
+    var email = document.getElementById("f-email").value.trim();
     var sebagai = document.getElementById("f-sebagai").value;
     var angkatanWrap = document.getElementById("fld-angkatan");
     var angkatanSel = document.getElementById("f-angkatan");
@@ -339,6 +345,10 @@
 
     if (!nama || !hp || !kelompokIsi || !judul) {
       tampilPesan(false, "Semua kolom wajib diisi. Periksa kembali nama, nomor WhatsApp, kelompok atau angkatan, dan judul tulisanmu.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      tampilPesan(false, "Email kampus wajib diisi dengan alamat email yang benar. Periksa kembali email kampusmu.");
       return;
     }
     if (angkatanAktif && !angkatan) {
@@ -367,6 +377,7 @@
     var data = new FormData();
     data.append("nama", nama);
     data.append("hp", hp);
+    data.append("email", email);
     data.append("sebagai", sebagai);
     if (angkatan) { data.append("angkatan", angkatan); }
     data.append("kelompok", sebagai + " - " + kelompokIsi);
